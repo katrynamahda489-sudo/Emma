@@ -1,0 +1,116 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+
+body {
+    background-image: url("Без\ названия\ \(3\).jpg");
+    background-size: cover;       
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;  
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 90%;
+    max-width: 500px;   
+}
+
+
+.image-1 img {
+    width: 100%;
+    max-width: 466px;   
+    height: auto;
+    display: block;
+}
+
+
+.text {
+    font-size: clamp(18px, 4vw, 24px); 
+    color: hsl(355, 67%, 64%);
+    text-align: center;
+}
+
+
+.button {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;  
+    width: 100%;
+}
+
+
+.but {
+    background-color: #A62934;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: clamp(16px, 3vw, 22px);
+    text-decoration: none;
+    text-align: center;
+    
+    flex: 1;              
+    max-width: 200px;
+    min-width: 120px;
+    transition: 0.3s;
+}
+
+.but:hover {
+    background-color: #F29494;
+    transform: scale(1.05);
+}
+
+
+#heart-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 24px;
+    opacity: 0.8;
+    animation: moveUp 4s linear infinite;
+}
+
+@keyframes moveUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+@media (max-width: 600px) {
+    body {
+        background-attachment: scroll; 
+    }
+
+    .button {
+        flex-direction: column;
+        align-items: center;
+    }
+}
